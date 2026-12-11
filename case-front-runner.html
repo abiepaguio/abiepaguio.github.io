@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front Runner — Abigail Paguio</title>
+<meta name="description" content="Case study: Front Runner, an explainable Oscar nominations and winners predictor, built and designed by Abigail Paguio.">
+<!-- link preview (email, LinkedIn, iMessage) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Front Runner — Abigail Paguio">
+<meta property="og:description" content="Case study: an explainable Oscar odds board that re-scores after every precursor award.">
+<meta property="og:image" content="https://abiepaguio.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,350..400,50..100;1,9..144,350..400,50..100&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="style.css?v=108">
+<link rel="stylesheet" href="case.css?v=3">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="cs-hero">
+  <div class="blobs" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+  <nav class="topnav glass" aria-label="Main" style="position:relative;z-index:2">
+    <a class="tn-name" href="index.html">Abigail Paguio</a>
+    <div class="tn-links"><a href="index.html#work">Projects</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></div>
+    <a class="tn-cta" href="https://front-runner.onrender.com" target="_blank" rel="noopener">Live site ↗</a>
+  </nav>
+  <div class="cs-top">
+    <p class="kicker">Case study · 01 / 02</p>
+    <h1 data-mask>Front Runner</h1>
+    <p class="hero-sub" data-blur>An odds board for the Academy Awards that predicts nominations and winners, and shows the reasoning behind every number.</p>
+  </div>
+  <dl class="tldr reveal" aria-label="Summary"><div><dt>The problem</dt><dd>Oscar predictions are mostly pundit opinion: no real odds, and no reasons.</dd></div><div><dt>What I built</dt><dd>A live odds board trained on 251 nominees across 36 ceremonies, re-scored after every precursor award, with the reasons behind each film's odds.</dd></div><div><dt>The result</dt><dd><b>78%</b> accuracy on held-out ceremonies. A simple 2-feature model beat a 24-feature one (58%).</dd></div></dl>
+  <dl class="meta reveal">
+    <div><dt>Role</dt><dd>Idea, data, model and design; built with AI-assisted coding</dd></div>
+    <div><dt>Timeline</dt><dd>Aug 2026 – ongoing</dd></div>
+    <div><dt>Stack</dt><dd>Python, scikit-learn, SHAP, JavaScript</dd></div>
+    <div><dt>Status</dt><dd>Live, re-scored after each awards announcement</dd></div>
+  </dl>
+</header>
+
+<div class="shot-wide reveal wipe"><span class="card-shot"><img src="img/front-runner.jpg" alt="Front Runner board showing Best Picture nomination odds for 2026 films"></span></div>
+
+<main class="story">
+  <section class="chapter">
+    <p class="label reveal">01 · The question</p>
+    <h2 class="reveal">Who actually gets nominated?</h2>
+    <div class="reveal">
+      <p>Oscar predictions are usually pundit opinion. I wanted a model that gives real odds for every contender, updates as the precursor awards come in, and can say <b>why</b> a film is ahead, not just that it is.</p>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <p class="label reveal">02 · The data</p>
+    <h2 class="reveal">36 ceremonies of history</h2>
+    <div class="reveal">
+      <p>I built a dataset of <b>251 Best Picture nominees from 1990 to 2025</b>, with precursor awards (guilds, Golden Globes, Critics' Choice, BAFTA), momentum through the season, and critic reception. I manually checked 230+ scraped reviews so bad matches didn't leak into the model.</p>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <p class="label reveal">03 · The model</p>
+    <h2 class="reveal">Fewer features won</h2>
+    <div>
+      <p class="reveal">I tested models with leave-one-ceremony-out cross-validation, so each year is predicted only from the others, the way a real season works. The surprise: a <b>2-feature model beat a 24-feature one</b>.</p>
+      <div class="big-stats">
+        <div class="reveal pop" style="--rd:0ms"><b>78%</b><span>accuracy, 2-feature model</span></div>
+        <div class="reveal pop" style="--rd:90ms"><b>58%</b><span>accuracy, 24-feature model</span></div>
+        <div class="reveal pop" style="--rd:180ms"><b>251</b><span>nominees, 1990–2025</span></div>
+      </div>
+      <p class="reveal">Every prediction ships with SHAP explanations and confidence bands, so a reader can see which precursor results are carrying a film.</p>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <p class="label reveal">04 · The design</p>
+    <h2 class="reveal">An odds board, not a dashboard</h2>
+    <div class="reveal">
+      <p>I designed it like a cinema marquee: a dark oxblood ground, film stills for the frontrunners, posters for the rest, and the odds in one bold typeface. Details open on click so the first view stays calm. Phones get their own layout, with a swipeable carousel and bottom sheets, not a squeezed desktop.</p>
+      <p>It also has a season calendar, a personal ballot, and a list you can import from Letterboxd.</p>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <p class="label reveal">05 · What I learned</p>
+    <h2 class="reveal">Honest beats impressive</h2>
+    <div class="reveal">
+      <p>The more complex model looked better on paper and did worse on held-out years. Showing the simpler model's reasoning openly made the product more trustworthy, and more fun to follow week to week.</p>
+    </div>
+  </section>
+</main>
+
+<div class="next">
+  <span class="kicker" style="color: var(--ink-2)">Next project</span>
+  <a class="big" href="case-reel-time.html">Reel Time →</a>
+</div>
+
+<script src="case.js?v=3"></script>
+<script src="pointer.js?v=6"></script>
+</body>
+</html>

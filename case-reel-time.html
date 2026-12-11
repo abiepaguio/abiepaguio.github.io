@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reel Time — Abigail Paguio</title>
+<meta name="description" content="Case study: Reel Time, an explainable film recommender built from Letterboxd exports, by Abigail Paguio.">
+<!-- link preview (email, LinkedIn, iMessage) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Reel Time — Abigail Paguio">
+<meta property="og:description" content="Case study: a Letterboxd film recommender whose picks explain themselves.">
+<meta property="og:image" content="https://abiepaguio.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,350..400,50..100;1,9..144,350..400,50..100&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="style.css?v=108">
+<link rel="stylesheet" href="case.css?v=3">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="cs-hero">
+  <div class="blobs" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+  <nav class="topnav glass" aria-label="Main" style="position:relative;z-index:2">
+    <a class="tn-name" href="index.html">Abigail Paguio</a>
+    <div class="tn-links"><a href="index.html#work">Projects</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></div>
+    <a class="tn-cta" href="https://reel-time.onrender.com" target="_blank" rel="noopener">Live site ↗</a>
+  </nav>
+  <div class="cs-top">
+    <p class="kicker">Case study · 02 / 02</p>
+    <h1 data-mask>Reel Time</h1>
+    <p class="hero-sub" data-blur>A film recommender that reads your Letterboxd history and explains every pick, with an honest check of how accurate it really is.</p>
+  </div>
+  <dl class="tldr reveal" aria-label="Summary"><div><dt>The problem</dt><dd>Recommenders hand you a list with no reasons, and no idea how accurate they are.</dd></div><div><dt>What I built</dt><dd>A recommender that reads your Letterboxd export, matches every film to TMDB, and explains each pick with the films and traits behind it.</dd></div><div><dt>The result</dt><dd>Live on Render, with a built-in accuracy check against a simple baseline, and a blend mode for picking a film with someone else.</dd></div></dl>
+  <dl class="meta reveal">
+    <div><dt>Role</dt><dd>Idea, data, model and design; built with AI-assisted coding</dd></div>
+    <div><dt>Timeline</dt><dd>2026</dd></div>
+    <div><dt>Stack</dt><dd>FastAPI, pandas, scikit-learn, React, TypeScript</dd></div>
+    <div><dt>Status</dt><dd>Live on Render</dd></div>
+  </dl>
+</header>
+
+<div class="shot-wide reveal wipe"><span class="card-shot"><img src="img/reel-time.jpg" alt="Reel Time upload screen styled as an admit-one ticket"></span></div>
+
+<main class="story">
+  <section class="chapter">
+    <p class="label reveal">01 · The question</p>
+    <h2 class="reveal">Why this film?</h2>
+    <div class="reveal">
+      <p>Most recommenders hand you a list and stop there. I wanted picks that come with a reason you can check: <b>which films you loved led here</b>, and which traits, like a director or a theme, pushed the score up.</p>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <p class="label reveal">02 · The data</p>
+    <h2 class="reveal">Matching a diary to a database</h2>
+    <div class="reveal">
+      <p>A Letterboxd export lists titles, years and ratings, but no database IDs. So every film is matched to TMDB by title and year, allowing a year either way, and anything that can't be matched is <b>shown to the user, never silently dropped</b>. Every TMDB response is cached so repeat uploads are fast.</p>
+      <p>Ratings are half-stars from 0.5 to 5, and a film you watched but didn't rate isn't treated as a dislike.</p>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <p class="label reveal">03 · The model</p>
+    <h2 class="reveal">A taste profile you can read</h2>
+    <div class="reveal">
+      <p>Each film becomes a feature vector: genres, keywords, director, top cast, decade and language. Your taste profile is the average of the films you rated, <b>weighted by how far each rating sits from your own average</b>, so a 2-star film pushes away instead of counting as mild approval.</p>
+      <p>Candidates come from TMDB's recommendations for your top-rated films, minus anything you've seen. Each pick lists the one or two loved films it's closest to and the three traits that contributed most to its score, straight from the math.</p>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <p class="label reveal">04 · Accuracy</p>
+    <h2 class="reveal">Measured, and shown honestly</h2>
+    <div class="reveal">
+      <p>The app holds out 20% of your ratings, refits on the rest, and predicts the hidden ones. It reports <b>average error against a baseline that always guesses your mean rating</b>, plus how many of its top 10 picks you actually rated 4 stars or more. When the model only barely beats the baseline, the page says so.</p>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <p class="label reveal">05 · The design</p>
+    <h2 class="reveal">A cinema log book</h2>
+    <div class="reveal">
+      <p>The interface is styled like a vintage cinema log book: admit-one tickets, paper grain, a faded burgundy palette and a condensed serif. A <b>blend mode</b> takes two exports and finds films neither person has seen, scored by whoever would like it least, so both people enjoy the pick.</p>
+    </div>
+  </section>
+</main>
+
+<div class="next">
+  <span class="kicker" style="color: var(--ink-2)">Next project</span>
+  <a class="big" href="case-front-runner.html">Front Runner →</a>
+</div>
+
+<script src="case.js?v=3"></script>
+<script src="pointer.js?v=6"></script>
+</body>
+</html>
