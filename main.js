@@ -304,25 +304,39 @@
     // less and some the opposite way, so the background feels layered
     const blobs = [...hero.querySelectorAll(".blobs i")];
     const depth = [190, -70, 60, -45, 150];
-    let bx = 0, by = 0, btx = 0, bty = 0;
+    let bx = 0, by = 0, btx = 0, bty = 0, rect = null, blobRaf = 0;
+    const blobStep = () => {
+      bx += (btx - bx) * 0.08; by += (bty - by) * 0.08;
+      blobs.forEach((b, i) => b.style.translate = `${(bx * (depth[i] ?? 40)).toFixed(1)}px ${(by * (depth[i] ?? 40)).toFixed(1)}px`);
+      // stop the loop once the blobs have caught up, so nothing runs while the mouse is still
+      blobRaf = Math.abs(btx - bx) + Math.abs(bty - by) > 0.001 ? requestAnimationFrame(blobStep) : 0;
+    };
+    const kickBlobs = () => { if (!blobRaf) blobRaf = requestAnimationFrame(blobStep); };
+    hero.addEventListener("pointerenter", () => { rect = hero.getBoundingClientRect(); });
+    addEventListener("scroll", () => { rect = null; }, { passive: true });
+    addEventListener("resize", () => { rect = null; });
     hero.addEventListener("pointermove", (e) => {
-      const r = hero.getBoundingClientRect();
+      const r = rect || (rect = hero.getBoundingClientRect());
       btx = (e.clientX - r.left) / r.width - 0.5; bty = (e.clientY - r.top) / r.height - 0.5;
-    });
-    hero.addEventListener("pointerleave", () => { btx = 0; bty = 0; });
-    (function blobLoop() {
-      bx += (btx - bx) * 0.045; by += (bty - by) * 0.045;
-      blobs.forEach((b, i) => b.style.translate = `${bx * (depth[i] ?? 40)}px ${by * (depth[i] ?? 40)}px`);
-      requestAnimationFrame(blobLoop);
-    })();
+      kickBlobs();
+    }, { passive: true });
+    hero.addEventListener("pointerleave", () => { btx = 0; bty = 0; kickBlobs(); });
 
     const glow = Object.assign(document.createElement("div"), { className: "follow" });
     glow.setAttribute("aria-hidden", "true");
     document.body.appendChild(glow);
-    let tx = -999, ty = -999, x = -999, y = -999;
-    addEventListener("pointermove", (e) => { tx = e.clientX; ty = e.clientY; if (x < -900) { x = tx; y = ty; } glow.classList.add("on"); }, { passive: true });
-    document.addEventListener("pointerleave", () => glow.classList.remove("on"));
-    (function loop() { x += (tx - x) * 0.06; y += (ty - y) * 0.06; glow.style.setProperty("--fx", x + "px"); glow.style.setProperty("--fy", y + "px"); requestAnimationFrame(loop); })();
+    let tx = -999, ty = -999, x = -999, y = -999, glowRaf = 0;
+    const glowStep = () => {
+      x += (tx - x) * 0.22; y += (ty - y) * 0.22;
+      glow.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      glowRaf = Math.abs(tx - x) + Math.abs(ty - y) > 0.3 ? requestAnimationFrame(glowStep) : 0;
+    };
+    addEventListener("pointermove", (e) => {
+      tx = e.clientX; ty = e.clientY;
+      if (x < -900) { x = tx; y = ty; glow.classList.add("on"); }
+      if (!glowRaf) glowRaf = requestAnimationFrame(glowStep);
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => { glow.classList.remove("on"); x = -999; });
   }
 
   /* ---------- easter egg 1: type "oscar" anywhere ---------- */

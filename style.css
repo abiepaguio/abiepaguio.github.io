@@ -891,3 +891,8 @@ body.filtering .sl-item.match .sl-t { color: var(--pc); }
 .say::before { display: none; }
 .say-l { font-size: 13px; color: var(--cream-2); }
 .say-l i { font-size: 17px; color: var(--cream); }
+
+/* performance: keep the blurred layers on the GPU so moving them doesn't repaint */
+.blobs i { will-change: transform, translate; }
+.follow { filter: none; will-change: transform; transform: translate3d(-999px, -999px, 0);
+  background: radial-gradient(circle, rgba(207, 163, 156, .26), rgba(176, 133, 96, .09) 42%, transparent 70%); }
