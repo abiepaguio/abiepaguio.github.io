@@ -907,3 +907,7 @@ body.filtering .sl-item.match .sl-t { color: var(--pc); }
   50% { transform: translate(3vw, 2vw) scale(1.4); }
   100% { transform: translate(-2vw, 3vw) scale(1.31); }
 }
+
+/* grain: a smaller layer (was 4x the screen) so blending it costs less on Retina screens */
+.grain { inset: -6%; will-change: transform; }
+@keyframes grain { 0% { transform: translate(0, 0); } 20% { transform: translate(-3%, 2%); } 40% { transform: translate(2%, -3%); } 60% { transform: translate(-2%, -1%); } 80% { transform: translate(3%, 2%); } 100% { transform: translate(0, 0); } }

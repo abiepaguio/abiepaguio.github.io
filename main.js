@@ -327,9 +327,10 @@
     document.body.appendChild(glow);
     let tx = -999, ty = -999, x = -999, y = -999, glowRaf = 0;
     const glowStep = () => {
-      x += (tx - x) * 0.22; y += (ty - y) * 0.22;
-      glow.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-      glowRaf = Math.abs(tx - x) + Math.abs(ty - y) > 0.3 ? requestAnimationFrame(glowStep) : 0;
+      // sits right on the cursor: one write per frame, only when the mouse moved
+      x = tx; y = ty;
+      glow.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      glowRaf = 0;
     };
     addEventListener("pointermove", (e) => {
       tx = e.clientX; ty = e.clientY;
