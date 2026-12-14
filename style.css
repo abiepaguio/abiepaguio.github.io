@@ -917,3 +917,36 @@ body.filtering .sl-item.match .sl-t { color: var(--pc); }
    - the grain blends normally instead of "overlay", which forced the whole screen to re-blend every frame */
 .topnav.glass { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(243, 234, 210, .09); }
 .grain { mix-blend-mode: normal; opacity: .05; }
+
+/* ---------- projects: each row takes the panel when it reaches mid-screen ----------
+   a spacer row under the list (height set in JS) gives the sticky panel room to stay put */
+@media (min-width: 861px) {
+  .sl::after { content: ""; grid-column: 1; grid-row: 5; height: var(--sl-tail, 0px); }
+  .sl-pane { grid-row: 1 / span 5; }
+  .sl-pane { transition: opacity .25s ease, transform .28s var(--ease), visibility 0s linear .25s; }
+  .sl-pane.on { transition: opacity .28s ease, transform .28s var(--ease), visibility 0s; }
+}
+
+/* ---------- quick reveals: everything settles in under 300ms, small staggers ---------- */
+.js .reveal, #about .reveal:not(.wipe) { transition: opacity .26s ease, transform .28s var(--ease); transition-delay: calc(var(--rd, 0ms) * .3); }
+.skill.reveal:nth-child(2) { transition-delay: .03s; } .skill.reveal:nth-child(3) { transition-delay: .06s; } .skill.reveal:nth-child(4) { transition-delay: .09s; }
+.js .reveal.wipe { transition: clip-path .28s var(--ease); transition-delay: calc(var(--rd, 0ms) * .3); }
+.js .reveal.wipe img { transition: transform .28s var(--ease), filter .28s ease; }
+.mw > span, .hero .mw > span, #about .mw > span, .cs-hero .mw > span {
+  transition: transform .28s var(--ease); transition-delay: calc(min(var(--i) * 25ms, 150ms) + var(--d, 0ms)); }
+.bw, .hero .bw, #about .bw, .cs-hero .bw {
+  transition: opacity .24s ease, filter .24s ease, transform .26s var(--ease); transition-delay: calc(min(var(--i) * 12ms, 120ms) + var(--d, 0ms)); }
+.js .hero-text > :not(h1):not(.hero-sub):not(.hero-now), .js .pv { animation-duration: .28s; }
+.js .hero-text > :nth-child(2) { animation-delay: .04s; } .js .hero-text > :nth-child(3) { animation-delay: .08s; }
+.js .hero-text > :nth-child(5) { animation-delay: .16s; } .js .pv { animation-delay: .1s; }
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal, .js .reveal.wipe, .js .reveal.slide, .js .reveal.pop { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  .js .reveal.wipe img { transform: none !important; }
+}
+
+/* projects on laptop screens: rows get room to breathe (each project holds the panel a little longer),
+   and the favorites' hover captions float under the posters instead of reserving space */
+@media (min-width: 861px) {
+  .sl-item { min-height: clamp(150px, 24vh, 230px); align-content: start; }
+  .rt-favs .fav-cap { position: absolute; left: 0; top: 100%; width: max-content; max-width: 150px; z-index: 3; }
+}

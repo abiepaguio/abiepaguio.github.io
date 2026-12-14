@@ -29,9 +29,10 @@
       if (e.isIntersecting) e.target.classList.add("in");
       else if (e.boundingClientRect.top > innerHeight || e.boundingClientRect.bottom < 0) e.target.classList.remove("in"); // fully off-screen either way: rewind
     }),
-    { rootMargin: "0px 0px -12% 0px" }
+    { threshold: 0.1 }
   );
-  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  if (reduce) document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
+  else document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
   /* ---------- text motion ---------- */
   // split an element's text into word spans, keeping inline elements (em, b, .rot) whole
@@ -59,11 +60,11 @@
   document.querySelectorAll("[data-mask]").forEach((el) => splitWords(el, maskWrap));
   document.querySelectorAll("[data-blur]").forEach((el) => splitWords(el, blurWrap));
 
-  // decode / scramble: characters flicker before settling, ~0.9s
+  // decode / scramble: characters flicker for a blink, then settle (kept short so headings are never unreadable)
   const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
   function scramble(el) {
     if (reduce || el._busy) return;
-    const target = el.textContent, t0 = performance.now(), dur = 1400;
+    const target = el.textContent, t0 = performance.now(), dur = 240;
     el._busy = true;
     (function frame(t) {
       const p = Math.min(1, (t - t0) / dur), fixed = Math.floor(p * target.length);
@@ -74,13 +75,13 @@
 
   // hero plays on load; everything else when it scrolls into view
   const hero = document.querySelector(".hero");
-  hero.querySelector("h1").style.setProperty("--d", "80ms");
-  hero.querySelector(".hero-sub").style.setProperty("--d", "280ms");
-  const heroNow = hero.querySelector(".hero-now"); if (heroNow) heroNow.style.setProperty("--d", "480ms");
+  hero.querySelector("h1").style.setProperty("--d", "0ms");
+  hero.querySelector(".hero-sub").style.setProperty("--d", "60ms");
+  const heroNow = hero.querySelector(".hero-now"); if (heroNow) heroNow.style.setProperty("--d", "120ms");
   const showHero = () => hero.querySelectorAll("[data-mask], [data-blur]").forEach((el) => el.classList.add("shown"));
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
     setTimeout(showHero, 40);
-    setTimeout(() => hero.querySelectorAll("[data-scramble]").forEach(scramble), 300);
+    setTimeout(() => hero.querySelectorAll("[data-scramble]").forEach(scramble), 60);
   });
   setTimeout(showHero, 2500); // never leave the hero hidden if fonts are slow
   const textIO = new IntersectionObserver((es) => es.forEach((e) => {
@@ -89,8 +90,9 @@
       e.target.classList.add("shown");
       if (e.target.hasAttribute("data-scramble")) scramble(e.target);
     } else if (e.boundingClientRect.top > innerHeight || e.boundingClientRect.bottom < 0) e.target.classList.remove("shown");
-  }), { rootMargin: "0px 0px -12% 0px" });
-  document.querySelectorAll("[data-mask], [data-blur], [data-scramble]").forEach((el) => { if (!hero.contains(el)) textIO.observe(el); });
+  }), { threshold: 0.1 });
+  if (reduce) document.querySelectorAll("[data-mask], [data-blur]").forEach((el) => el.classList.add("shown"));
+  else document.querySelectorAll("[data-mask], [data-blur], [data-scramble]").forEach((el) => { if (!hero.contains(el)) textIO.observe(el); });
 
   // toolkit spines rise in a timed, staggered wave once the shelf is well into view
   // (same speed however fast you scroll); they sink again when the shelf drops back below the screen, so it replays
@@ -263,8 +265,49 @@
     }, { threshold: [0, 0.6] }).observe(frShot);
   }
   let slHover = null;
+  // scroll: the project whose row has reached the middle of the screen gets the panel (desktop only)
+  const slList = document.querySelector(".sl");
+  let spyLock = false;
+  const current = () => slItems.findIndex((b) => b.classList.contains("on"));
+  function spy() {
+    if (spyLock || phone.matches || !slList) return;
+    const r = slList.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    const mid = innerHeight / 2;
+    let i = 0;
+    slItems.forEach((b, k) => { if (b.getBoundingClientRect().top <= mid) i = k; });
+    if (i !== current()) showProject(i, true);
+  }
+  let unlockT = 0;
+  const unlockSoon = (ms) => { clearTimeout(unlockT); unlockT = setTimeout(() => { spyLock = false; }, ms); };
+  addEventListener("scroll", () => {
+    if (spyLock) return unlockSoon(160); // a click is scrolling its row into place: wait until the scroll stops
+    spy(); // four position reads per scroll: cheap, and switches the panel immediately
+  }, { passive: true });
+  // room under the list so the sticky panel stays on screen while the last rows reach the middle
+  function sizeTail() {
+    if (!slList) return;
+    // tall panels pin a little higher on short screens so their bottom isn't cut off (never under the tab bar)
+    slPanes.forEach((p) => { p.style.top = phone.matches ? "" : Math.max(64, Math.min(84, innerHeight - p.offsetHeight - 16)) + "px"; });
+    const need = Math.max(...slPanes.map((p) => (parseFloat(p.style.top) || 84) + p.offsetHeight));
+    const last = slItems[slItems.length - 1];
+    const tail = phone.matches ? 0 : Math.max(0, need - innerHeight / 2 - last.offsetHeight / 2 + 24);
+    slList.style.setProperty("--sl-tail", tail + "px");
+  }
+  sizeTail(); addEventListener("resize", sizeTail); addEventListener("load", sizeTail);
+
   slItems.forEach((b, i) => {
-    b.addEventListener("click", () => { showProject(i); if (slPanes[i] === frPane && frPane.classList.contains("on")) gala(); });
+    b.addEventListener("click", () => {
+      showProject(i);
+      if (slPanes[i] === frPane && frPane.classList.contains("on")) gala();
+      if (phone.matches) return;
+      // bring the clicked row to the middle so scroll and click always agree; hold the spy until the scroll ends
+      spyLock = true;
+      unlockSoon(300); // released early if no scroll was needed
+      const r = b.getBoundingClientRect();
+      const y = Math.max(0, Math.min(scrollY + r.top + r.height / 2 - innerHeight / 2, document.documentElement.scrollHeight - innerHeight));
+      if (reduce) scrollTo({ top: y, behavior: "instant" }); else glideTo(y);
+    });
     b.addEventListener("focus", () => { if (!phone.matches) showProject(i, true); });
     // tiny hover intent so gliding across the list doesn't flick through every preview
     b.addEventListener("pointerenter", () => { if (phone.matches || !fine) return; clearTimeout(slHover); slHover = setTimeout(() => showProject(i, true), 110); });
