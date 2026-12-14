@@ -911,3 +911,9 @@ body.filtering .sl-item.match .sl-t { color: var(--pc); }
 /* grain: a smaller layer (was 4x the screen) so blending it costs less on Retina screens */
 .grain { inset: -6%; will-change: transform; }
 @keyframes grain { 0% { transform: translate(0, 0); } 20% { transform: translate(-3%, 2%); } 40% { transform: translate(2%, -3%); } 60% { transform: translate(-2%, -1%); } 80% { transform: translate(3%, 2%); } 100% { transform: translate(0, 0); } }
+
+/* performance on big Retina screens:
+   - the nav only sits over already-soft blobs, so its backdrop blur added cost but no look
+   - the grain blends normally instead of "overlay", which forced the whole screen to re-blend every frame */
+.topnav.glass { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(243, 234, 210, .09); }
+.grain { mix-blend-mode: normal; opacity: .05; }
