@@ -38,16 +38,20 @@
     return "Open";
   };
 
-  let x = innerWidth / 2, y = innerHeight / 2, px = x, py = y, btn = null;
-  // only buttons and button-style links open the label (pill buttons, Resume, chips, "Live site ↗", "Email me →")
-  addEventListener("pointermove", (e) => { x = e.clientX; y = e.clientY; btn = e.target.closest(".btn, .tn-cta, .chip, .link"); pill.classList.remove("hide"); }, { passive: true });
-  document.addEventListener("pointerleave", () => pill.classList.add("hide"));
-  (function loop() {
-    px += (x - px) * 0.25; py += (y - py) * 0.25;
-    pill.style.transform = `translate(${px}px, ${py}px)`;
+  let x = -99, y = -99, btn = null, raf = 0;
+  // the dot is the cursor, so it sits exactly on the pointer; one write per frame, only when the mouse moved
+  const draw = () => {
+    raf = 0;
+    pill.style.transform = `translate3d(${x}px, ${y}px, 0)`;
     const t = labelFor(btn);
     if (t && txt.textContent !== t) txt.textContent = t;
     pill.classList.toggle("on", !!t);
-    requestAnimationFrame(loop);
-  })();
+  };
+  // only buttons and button-style links open the label (pill buttons, Resume, chips, "Live site ↗", "Email me →")
+  addEventListener("pointermove", (e) => {
+    x = e.clientX; y = e.clientY; btn = e.target.closest(".btn, .tn-cta, .chip, .link");
+    pill.classList.remove("hide");
+    if (!raf) raf = requestAnimationFrame(draw);
+  }, { passive: true });
+  document.addEventListener("pointerleave", () => pill.classList.add("hide"));
 })();
