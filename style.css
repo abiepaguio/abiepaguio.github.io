@@ -390,7 +390,7 @@ main > section { max-width: var(--max); margin: 0 auto; padding: clamp(56px, 7vw
 .tn-cta:hover { background: var(--cream); } .tn-cta:hover::before { transform: none; }
 
 /* ---------- hero: blobs drift with the cursor ---------- */
-.blobs i { translate: var(--px, 0) var(--py, 0); transition: translate 1.2s var(--ease); }
+
 
 /* ---------- scroll-in for everything below the hero ---------- */
 .js .reveal { transition-delay: var(--rd, 0ms); }
@@ -896,3 +896,14 @@ body.filtering .sl-item.match .sl-t { color: var(--pc); }
 .blobs i { will-change: transform, translate; }
 .follow { filter: none; will-change: transform; transform: translate3d(-999px, -999px, 0);
   background: radial-gradient(circle, rgba(207, 163, 156, .26), rgba(176, 133, 96, .09) 42%, transparent 70%); }
+
+/* hero blobs: a soft radial mask instead of a 90px blur filter, same look, far cheaper to move */
+.blobs i { filter: none;
+  -webkit-mask-image: radial-gradient(closest-side, #000 15%, rgba(0,0,0,.55) 55%, transparent 100%);
+          mask-image: radial-gradient(closest-side, #000 15%, rgba(0,0,0,.55) 55%, transparent 100%);
+  transform: scale(1.35); }
+@keyframes drift {
+  0% { transform: translate(0, 0) scale(1.35); }
+  50% { transform: translate(3vw, 2vw) scale(1.4); }
+  100% { transform: translate(-2vw, 3vw) scale(1.31); }
+}
