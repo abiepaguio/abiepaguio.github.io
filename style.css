@@ -1114,3 +1114,7 @@ body.filtering .pc:not(.match) { opacity: .3; }
 .ap { background: var(--cream); border-color: var(--cream); color: #767250; }  /* deep sage so it reads on cream */
 .ap i { color: #767250; }
 .tn-name:hover .ap, .tn-name:focus-visible .ap { border-color: var(--cream); box-shadow: 0 0 0 4px rgba(250, 247, 240, .12), 0 0 22px rgba(232, 196, 188, .5); }
+
+/* hero preview holds on the Front Runner title longer before panning; nav shares the content's edges */
+@keyframes pv-scroll { 0%, 35% { object-position: 50% 0%; } 90%, 100% { object-position: 50% 100%; } }
+.topnav { width: min(var(--max), 100%); }
