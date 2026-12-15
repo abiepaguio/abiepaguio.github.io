@@ -965,8 +965,6 @@ body.filtering .sl-item.match .sl-t { color: var(--pc); }
 /* ---------- projects: file-tab card grid (all four visible, no clicking) ---------- */
 
 /* shared: screenshots in full colour (no washed-out duotone), titles in the house serif */
-.pc .card-shot::before, .pc .card-shot::after { display: none; }
-.pc .card-shot img, .pc .shot-art { filter: none !important; }
 .pc .card-shot { align-self: stretch; width: 100%; aspect-ratio: 16 / 9; border-radius: 6px; box-shadow: none; }
 .pc-t { font: italic var(--serif-w, 380) clamp(26px, 2.4vw, 34px)/1.05 var(--serif); letter-spacing: -.04em; color: var(--pc); }
 .pc .ix-facts { margin-top: 12px; gap: 5px; }
@@ -1021,3 +1019,29 @@ body.filtering .pc:not(.match) { opacity: .3; }
 .pg .card-shot:hover .oscars .os { transform: translateY(calc(-100% + 4px)); transition: transform .6s cubic-bezier(.3, 1.4, .5, 1) var(--d); }
 .pg .card-shot .oscars .spk { top: calc(52% + var(--y) * .6); animation: none !important; }
 .pg .card-shot:hover .oscars .spk { animation: twinkle 1.6s ease-out calc(var(--d) * .5 + .25s) infinite !important; }
+
+/* Reel Time: hover the screenshot and my four favorite posters fan up from the bottom, like a hand of cards */
+.favfan { position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit; overflow: hidden;
+  background: rgba(36, 35, 31, 0); transition: background .35s ease; }
+.favfan-l { position: absolute; left: 14px; top: 12px; font: 500 11px/1.2 var(--sans); letter-spacing: .06em; color: var(--cream);
+  opacity: 0; transform: translateY(-4px); transition: opacity .3s ease, transform .35s var(--ease); }
+.favfan img { position: absolute; left: 50%; bottom: 0; width: 21%; height: auto; max-width: 120px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 4px;
+  box-shadow: 0 14px 24px -12px rgba(0, 0, 0, .6); filter: none !important;
+  --rot: calc((var(--k) - 1.5) * 9deg); --dx: calc((var(--k) - 1.5) * 92%);
+  transform-origin: 50% 160%; transform: translate(calc(-50% + var(--dx)), 110%) rotate(var(--rot));
+  transition: transform .4s var(--ease) calc((3 - var(--k)) * 30ms); }
+.pg .card-shot:hover .favfan { background: rgba(36, 35, 31, .35); }
+.pg .card-shot:hover .favfan-l { opacity: 1; transform: none; }
+.pg .card-shot:hover .favfan img { transform: translate(calc(-50% + var(--dx)), -14%) rotate(var(--rot));
+  transition: transform .55s cubic-bezier(.3, 1.35, .5, 1) calc(var(--k) * 45ms); }
+@media (prefers-reduced-motion: reduce) { .favfan img { transition: none !important; } }
+
+/* posters in the fan: a light archival wash so they sit with the rest of the page */
+.favfan img { filter: grayscale(.18) sepia(.14) contrast(1.03) brightness(.98) !important; }
+
+/* project colours: the site palette, carried into each card's tab so it reads as its own file */
+:root { --pc1: #8F5E52; --pc2: #7A7651; --pc3: #75727A; --pc4: #A87A52; }  /* copper, deep sage, quick silver, terra: from the site palette */
+.pc-tab { background: var(--pc); border-color: var(--pc); color: rgba(250, 247, 240, .86); }
+.pc-tab b { color: var(--cream); }
+.pc-card { border-top: 3px solid var(--pc); }
+.pc .ix-facts li::before { background: var(--pc); }
