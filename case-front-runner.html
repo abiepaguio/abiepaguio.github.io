@@ -19,15 +19,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,350..400,50..100;1,9..144,350..400,50..100&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="style.css?v=146">
-<link rel="stylesheet" href="case.css?v=3">
+<link rel="stylesheet" href="style.css?v=154">
+<link rel="stylesheet" href="case.css?v=7">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
 <header class="cs-hero">
   <div class="blobs" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
   <nav class="topnav glass" aria-label="Main" style="position:relative;z-index:2">
-    <a class="tn-name" href="index.html">Abigail Paguio</a>
+    <a class="tn-name" href="index.html" aria-label="Abigail Paguio, home"><span class="ap" aria-hidden="true"><b>A</b><i>P</i></span></a>
     <div class="tn-links"><a href="index.html#work">Projects</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></div>
     <a class="tn-cta" href="https://front-runner.onrender.com" target="_blank" rel="noopener">Live site ↗</a>
   </nav>
@@ -62,6 +62,7 @@
     <div class="reveal">
       <p>I built a dataset of <b>251 Best Picture nominees from 1990 to 2025</b>, with precursor awards (guilds, Golden Globes, Critics' Choice, BAFTA), momentum through the season, and critic reception. I manually checked 230+ scraped reviews so bad matches didn't leak into the model.</p>
     </div>
+    <figure class="cs-fig reveal"><img src="img/fr-winner.jpg" alt="2025 Best Picture panel: One Battle After Another, the model's pick at 91% final odds, with four precursor wins" loading="lazy" decoding="async"><figcaption>Every past year opens on its winner. For 2025, the model's final pick was the film that won.</figcaption></figure>
   </section>
 
   <section class="chapter">
@@ -76,6 +77,8 @@
       </div>
       <p class="reveal">Every prediction ships with SHAP explanations and confidence bands, so a reader can see which precursor results are carrying a film.</p>
     </div>
+    <figure class="cs-fig reveal"><img src="img/fr-film.jpg" alt="Front Runner film view for Possible Love: 97% to be nominated, Critics' Choice and Golden Globe nominations checked, odds up from 81% to 97%" loading="lazy" decoding="async"><figcaption>Each contender gets odds, the precursors it has landed so far, and what moved it since the last announcement.</figcaption></figure>
+    <figure class="cs-fig reveal"><img src="img/fr-why.jpg" alt="Odds through the season chart, the three closest past paths, and the factors the model weighed for Possible Love" loading="lazy" decoding="async"><figcaption>Below that: its path through the season, the past films it most resembles and what happened to them, and what the model weighed.</figcaption></figure>
   </section>
 
   <section class="chapter">
@@ -85,6 +88,7 @@
       <p>I designed it like a cinema marquee: a dark oxblood ground, film stills for the frontrunners, posters for the rest, and the odds in one bold typeface. Details open on click so the first view stays calm. Phones get their own layout, with a swipeable carousel and bottom sheets, not a squeezed desktop.</p>
       <p>It also has a season calendar, a personal ballot, and a list you can import from Letterboxd.</p>
     </div>
+    <figure class="cs-fig reveal"><img src="img/fr-ballot.jpg" alt="Your ballot tab: pick nominees per category, with the model's odds beside each film" loading="lazy" decoding="async"><figcaption>Your ballot: pick your own nominees before the announcement and see how many agree with the model.</figcaption></figure>
   </section>
 
   <section class="chapter">

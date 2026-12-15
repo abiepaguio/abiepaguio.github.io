@@ -309,6 +309,12 @@
     document.addEventListener("pointerleave", () => { glow.classList.remove("on"); x = -999; });
   }
 
+  /* ---------- nav links pop when clicked ---------- */
+  document.querySelectorAll(".tn-links a, .tab").forEach((a) => a.addEventListener("click", () => {
+    a.classList.remove("pop"); void a.offsetWidth; a.classList.add("pop");
+    setTimeout(() => a.classList.remove("pop"), 500);
+  }));
+
   /* ---------- easter egg 1: type "oscar" anywhere ---------- */
   // the hero borrows Front Runner's oxblood and pink for a moment, and an envelope opens in the middle of the screen
   let typed = "";

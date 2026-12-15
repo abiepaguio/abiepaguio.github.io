@@ -1080,3 +1080,37 @@ body.filtering .pc:not(.match) { opacity: .3; }
 .js #about .reveal:not(.wipe) { transition: opacity .45s ease, transform .5s var(--ease); transition-delay: calc(var(--rd, 0ms) * .45); }
 #about .mw > span { transition: transform .5s var(--ease); transition-delay: calc(min(var(--i) * 35ms, 240ms) + var(--d, 0ms)); }
 #about .bw { transition: opacity .42s ease, filter .42s ease, transform .45s var(--ease); transition-delay: calc(min(var(--i) * 18ms, 200ms) + var(--d, 0ms)); }
+
+/* ---------- nav: AP monogram, and a soft glow on the links ---------- */
+.tn-name { display: inline-flex; }
+.ap { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid rgba(250, 247, 240, .35); font: italic 400 19px/1 var(--serif); letter-spacing: -.06em; color: var(--cream);
+  transition: border-color .3s ease, box-shadow .35s ease, transform .35s var(--ease); }
+.ap b { font-weight: 400; font-style: normal; transform: translateX(1px); }
+.ap i { margin-left: -2px; color: var(--blush); }
+.tn-name:hover .ap, .tn-name:focus-visible .ap { border-color: var(--blush); transform: rotate(-8deg) scale(1.06);
+  box-shadow: 0 0 0 4px rgba(207, 163, 156, .12), 0 0 22px rgba(207, 163, 156, .45); }
+
+.tn-links a { position: relative; padding: 7px 12px; margin: 0 -12px; border-radius: 99px;
+  transition: color .25s ease, background-color .25s ease, text-shadow .3s ease, box-shadow .3s ease; }
+.tn-links a:hover, .tn-links a:focus-visible { color: var(--cream); background: rgba(250, 247, 240, .1);
+  text-shadow: 0 0 14px rgba(232, 196, 188, .75); box-shadow: 0 0 18px rgba(207, 163, 156, .25); }
+.tn-links a.pop, .tab.pop { animation: navpop .45s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes navpop { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
+
+/* section tabs get the same soft glow on hover */
+.tab:hover { text-shadow: 0 0 12px rgba(232, 196, 188, .6); }
+@media (prefers-reduced-motion: reduce) { .tn-links a.pop { animation: none; } .tn-name:hover .ap { transform: none; } }
+
+/* AP logo: cream seal, both letters in ink */
+.ap { background: var(--cream); border-color: var(--cream); color: var(--ink); font-size: 18px; letter-spacing: -.04em; }
+.ap b { font-style: italic; transform: none; }
+.ap i { color: var(--ink); margin-left: -1px; }
+.tn-name:hover .ap, .tn-name:focus-visible .ap { border-color: var(--cream); box-shadow: 0 0 0 4px rgba(250, 247, 240, .12), 0 0 22px rgba(232, 196, 188, .5); }
+.ap { background: var(--blush); border-color: var(--blush); color: var(--ink); }
+.ap i { color: var(--ink); }
+.tn-name:hover .ap, .tn-name:focus-visible .ap { border-color: var(--blush); box-shadow: 0 0 0 4px rgba(207, 163, 156, .18), 0 0 22px rgba(207, 163, 156, .55); }
+/* AP logo: cream seal, pink letters */
+.ap { background: var(--cream); border-color: var(--cream); color: #767250; }  /* deep sage so it reads on cream */
+.ap i { color: #767250; }
+.tn-name:hover .ap, .tn-name:focus-visible .ap { border-color: var(--cream); box-shadow: 0 0 0 4px rgba(250, 247, 240, .12), 0 0 22px rgba(232, 196, 188, .5); }
