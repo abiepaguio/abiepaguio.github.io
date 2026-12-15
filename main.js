@@ -324,12 +324,26 @@
   env.setAttribute("aria-label", "A small surprise");
   env.innerHTML = '<div class="env-back"></div><div class="env-card"><span class="env-kick">The award goes to…</span><span class="env-you">you</span><span class="env-for">for finding this.</span></div><div class="env-front"></div><div class="env-flap"></div>';
   document.body.appendChild(env); // pinned to the screen, so it opens wherever you are on the page
+  // gold sparkles that twinkle around the envelope while it's open; they land in new random spots
+  // each time, always outside the envelope and the card that rises out of it
+  const sparks = Array.from({ length: 12 }, () => env.appendChild(Object.assign(document.createElement("span"), { className: "env-spk" })));
+  const scatter = () => {
+    const placed = [];
+    sparks.forEach((sp) => {
+      let x, y, tries = 0;
+      do {   // random spot in a frame around the envelope, outside the envelope + rising card, not bunched up
+        x = -32 + Math.random() * 164; y = -100 + Math.random() * 235; tries++;
+      } while (tries < 60 && ((x > -6 && x < 106 && y > -70 && y < 106) || placed.some(([px, py]) => Math.abs(px - x) < 14 && Math.abs(py - y) < 18)));
+      placed.push([x, y]);
+      sp.style.cssText = `--x:${x.toFixed(1)}%;--y:${y.toFixed(1)}%;--d:${(Math.random() * 1.8).toFixed(2)}s;--s:${(0.6 + Math.random() * 0.5).toFixed(2)}`;
+    });
+  };
   let oscarTimer;
   const closeOscar = () => { document.documentElement.classList.remove("oscar"); env.classList.remove("open"); };
   const openOscar = () => {
     clearTimeout(oscarTimer);
     document.documentElement.classList.add("oscar");
-    env.classList.remove("open"); void env.offsetWidth; env.classList.add("open");
+    scatter(); env.classList.remove("open"); void env.offsetWidth; env.classList.add("open");
     oscarTimer = setTimeout(closeOscar, 7000);
   };
   env.addEventListener("click", closeOscar);

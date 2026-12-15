@@ -1162,3 +1162,30 @@ body.filtering .pc:not(.match) { opacity: .3; }
 /* film grain over the duotone stills (project cards and the hero preview); it lifts with the duotone on hover */
 .card-shot::before, .frame-img::before { background-size: 160px 160px;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .4 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+/* hero + case-study headers: one smooth, static gradient wash instead of drifting blobs
+   (wide soft ellipses layered over a sloped olive ground, so no circle edges read as shapes) */
+.hero .blobs i, .cs-hero .blobs i { display: none; }
+.hero .blobs, .cs-hero .blobs { background:
+  radial-gradient(ellipse 75% 85% at 6% 0%, rgba(206, 157, 149, .5), transparent 72%),
+  radial-gradient(ellipse 60% 75% at 100% 30%, rgba(176, 122, 114, .34), transparent 72%),
+  radial-gradient(ellipse 60% 60% at 78% 105%, rgba(176, 133, 96, .3), transparent 72%),
+  radial-gradient(ellipse 55% 60% at 38% 75%, rgba(156, 152, 115, .2), transparent 72%),
+  linear-gradient(150deg, color-mix(in srgb, var(--olive), #B9968C 17%) 0%, var(--olive) 48%, color-mix(in srgb, var(--olive), #B08560 14%) 100%); }
+html.oscar .hero .blobs { background:
+  radial-gradient(ellipse 75% 85% at 6% 0%, rgba(226, 85, 122, .45), transparent 72%),
+  radial-gradient(ellipse 60% 75% at 100% 30%, rgba(201, 164, 92, .35), transparent 72%),
+  radial-gradient(ellipse 60% 60% at 78% 105%, rgba(201, 164, 92, .3), transparent 72%),
+  var(--olive); }
+/* contact footer: the same smooth wash, mirrored so it bookends the hero */
+.contact .blobs i { display: none; }
+.contact .blobs { background:
+  radial-gradient(ellipse 70% 80% at 96% 100%, rgba(206, 157, 149, .4), transparent 72%),
+  radial-gradient(ellipse 60% 70% at 0% 45%, rgba(176, 122, 114, .3), transparent 72%),
+  radial-gradient(ellipse 55% 55% at 25% 0%, rgba(176, 133, 96, .22), transparent 72%),
+  linear-gradient(330deg, color-mix(in srgb, var(--olive), #B9968C 14%) 0%, var(--olive) 50%, color-mix(in srgb, var(--olive), #B08560 10%) 100%); }
+/* oscar envelope: gold sparkles twinkle around it while it's open */
+.env-spk { position: absolute; left: var(--x); top: var(--y); width: calc(14px * var(--s)); height: calc(14px * var(--s)); margin: calc(-7px * var(--s)) 0 0 calc(-7px * var(--s)); z-index: 5; pointer-events: none;
+  background: linear-gradient(135deg, #EFC968, #A97A22); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); opacity: 0; transform: scale(0); }
+.envelope.open .env-spk { animation: twinkle-soft 2.2s ease-out calc(.5s + var(--d)) infinite; }
+@keyframes twinkle-soft { 0% { opacity: 0; transform: scale(0) rotate(0); } 40% { opacity: .65; transform: scale(1) rotate(45deg); } 100% { opacity: 0; transform: translateY(-8px) scale(.4) rotate(90deg); } }
+@media (prefers-reduced-motion: reduce) { .envelope.open .env-spk { animation: none; opacity: .8; transform: none; } }
