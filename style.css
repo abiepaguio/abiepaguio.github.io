@@ -1138,3 +1138,22 @@ body.filtering .pc:not(.match) { opacity: .3; }
 .ss-n { font: 500 7.5px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
 .shelf-stub:hover { transform: translateY(-4px) rotate(-2deg); }
 @media (prefers-reduced-motion: reduce) { .shelf-stub { transition: opacity .2s ease; } }
+
+/* soft colour gradients on the accent fills: flat, each colour drifting into a neighbouring palette tone (no light/dark shading) */
+.pc-tab { background: linear-gradient(110deg, var(--pc) 20%, color-mix(in srgb, var(--pc), var(--blush) 40%)); }
+.pc-card { border-top-color: transparent; background-image: linear-gradient(90deg, var(--pc), color-mix(in srgb, var(--pc), var(--blush) 50%)); background-size: 100% 3px; background-repeat: no-repeat; background-origin: border-box; }
+.btn::before { background: linear-gradient(110deg, var(--fill, var(--hl)) 25%, color-mix(in srgb, var(--fill, var(--hl)), var(--blush) 45%)); }
+.chip::before { background: linear-gradient(110deg, var(--hl) 25%, color-mix(in srgb, var(--hl), var(--blush) 45%)); }
+/* book spines: colour fades softly along the length into a warmer tone */
+.spine { background: linear-gradient(0deg, var(--c) 5%, color-mix(in srgb, var(--c), var(--g, var(--blush)) 62%)); }  /* each book fades into its own neighbouring palette tone (--g, set inline) */
+/* hero: the pink glows read a touch stronger */
+.b1 { background: #CE9D95; opacity: .54 !important; }
+.b2 { background: #B07A72; opacity: .5 !important; }
+.b5 { background: #D8AEA7; opacity: .39 !important; }
+/* hero: a fuller gradient wash, the glows bigger and more present over a sloped olive ground */
+.hero .blobs { background: linear-gradient(150deg, color-mix(in srgb, var(--olive), #B9968C 17%) 0%, var(--olive) 45%, color-mix(in srgb, var(--olive), #B08560 16%) 100%); }
+.hero .blobs i { opacity: .5; filter: blur(110px); }
+.hero .b3 { opacity: .42 !important; }
+.hero .b4 { opacity: .4 !important; }
+/* spare book: keep its bands, but fade the colour like the others */
+.spine.spare { background: repeating-linear-gradient(0deg, transparent 0 22%, rgba(0, 0, 0, .08) 22% 24%), linear-gradient(0deg, var(--c) 5%, color-mix(in srgb, var(--c), var(--g, var(--blush)) 62%)); }
