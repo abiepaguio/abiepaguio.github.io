@@ -227,50 +227,18 @@
     }, reduce ? 0 : 500);
   }
 
-  /* ---------- projects: list + live preview ---------- */
-  const slItems = [...document.querySelectorAll(".sl-item")], slPanes = [...document.querySelectorAll(".sl-pane")];
+  /* ---------- projects: card grid ---------- */
   const phone = matchMedia("(max-width: 860px)");
-  function showProject(i, fromHover) {
-    const pane = slPanes[i];
-    if (phone.matches && !fromHover && slItems[i].classList.contains("on")) { // tap again on a phone closes it
-      slItems[i].classList.remove("on"); pane.classList.remove("on"); slItems[i].setAttribute("aria-expanded", "false"); return;
-    }
-    slItems.forEach((b, k) => { b.classList.toggle("on", k === i); b.setAttribute("aria-expanded", k === i); });
-    slPanes.forEach((p, k) => p.classList.toggle("on", k === i));
-    if (pane.querySelector(".cl-svg")) runClusters();
-  }
-  // Front Runner: clicking it makes three flat gold statuettes rise from behind the screenshot
-  const frPane = document.getElementById("pane-fr");
-  const osLayer = frPane && frPane.querySelector(".oscars");
+  // clusters settle when the illustration scrolls into view
+  if (svg) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { runClusters(); o.disconnect(); } }, { threshold: 0.4 }).observe(svg);
+  // Front Runner: three flat gold statuettes that rise inside the screenshot on hover (CSS does the motion)
+  const osLayer = document.querySelector("#pane-fr .oscars");
   if (osLayer) {
     const fig = (st) => `<svg class="os" style="${st}" viewBox="0 0 40 120"><use href="#oscar"/></svg>`;
     osLayer.insertAdjacentHTML("beforeend",
-      fig("--x:22%;--d:.12s;--s:.85;--rot:-6deg") + fig("--x:50%;--s:1.1") + fig("--x:78%;--d:.22s;--s:.85;--rot:6deg")
+      fig("--x:22%;--d:.06s;--s:.85") + fig("--x:50%;--s:1.1") + fig("--x:78%;--d:.12s;--s:.85")
       + [[10,-30,.7],[32,-62,.85],[40,-18,1],[60,-74,.78],[66,-30,.95],[90,-54,1.1]].map(([x,y,d]) => `<i class="spk" style="--x:${x}%;--y:${y}px;--d:${d}s"></i>`).join(""));
   }
-  function gala() {
-    if (reduce || !frPane) return;
-    frPane.classList.remove("gala"); void frPane.offsetWidth; frPane.classList.add("gala");
-    clearTimeout(gala.t); gala.t = setTimeout(() => frPane.classList.remove("gala"), 4200);
-  }
-  // ...and also when the projects section scrolls into view (Front Runner is the default preview);
-  // rewinds once the screenshot is fully off-screen so it replays like the other reveals
-  const frShot = frPane && frPane.querySelector(".card-shot");
-  if (frShot) {
-    let galaSeen = false;
-    new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && e.intersectionRatio >= 0.6) {
-        if (!galaSeen && frPane.classList.contains("on")) { galaSeen = true; setTimeout(gala, 350); }
-      } else if (!e.isIntersecting) galaSeen = false;
-    }, { threshold: [0, 0.6] }).observe(frShot);
-  }
-  // a project changes only when its row is clicked (no switching on scroll or hover)
-  slItems.forEach((b, i) => {
-    b.addEventListener("click", () => {
-      showProject(i);
-      if (slPanes[i] === frPane && frPane.classList.contains("on")) gala();
-    });
-  });
 
   /* ---------- email: open the mail app as normal, and also copy the address with a small note ---------- */
   const toast = Object.assign(document.createElement("div"), { className: "toast", role: "status" });
@@ -381,7 +349,7 @@
   const where = { fr: "Front Runner", rt: "Reel Time", au: "the model audit", cl: "store clustering", aptemiz: "Aptemiz", mcd: "McDonald's", bpi: "BPI", club: "the NYU Data Science Club", cyc: "Consult Your Community" };
   const snText = document.querySelector(".sn-text"), snClear = document.querySelector(".sn-clear");
   const snDefault = snText ? snText.textContent : "";
-  const linkables = [...document.querySelectorAll(".sl-item[data-key], .job[data-key]")];
+  const linkables = [...document.querySelectorAll(".pc[data-key], .job[data-key]")];
   let picked = null;
   const listOf = (names) => names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
   function clearPick() {
@@ -401,8 +369,6 @@
     const keys = (sp.dataset.used || "").split(" ").filter(Boolean);
     linkables.forEach((el) => el.classList.toggle("match", keys.includes(el.dataset.key)));
     document.body.classList.toggle("filtering", keys.length > 0);
-    const first = slItems.findIndex((b) => keys.includes(b.dataset.key));
-    if (first >= 0 && !phone.matches) showProject(first, true);
     if (keys.length) {
       snText.innerHTML = `<b>${sp.dataset.tool}</b>: used in ${listOf(keys.map((k) => where[k]))}. <a href="#work" class="sn-go">See them ↓</a>`;
     } else {

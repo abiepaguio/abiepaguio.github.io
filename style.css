@@ -961,3 +961,63 @@ body.filtering .sl-item.match .sl-t { color: var(--pc); }
 .js .hero .hero-text > .say-first.say.on { transform: none; }
 .hero-text .kicker { transition: opacity .25s ease; }
 .js .hero .hero-text.saying > .kicker { opacity: 0 !important; }
+
+/* ---------- projects: file-tab card grid (all four visible, no clicking) ---------- */
+
+/* shared: screenshots in full colour (no washed-out duotone), titles in the house serif */
+.pc .card-shot::before, .pc .card-shot::after { display: none; }
+.pc .card-shot img, .pc .shot-art { filter: none !important; }
+.pc .card-shot { align-self: stretch; width: 100%; aspect-ratio: 16 / 9; border-radius: 6px; box-shadow: none; }
+.pc-t { font: italic var(--serif-w, 380) clamp(26px, 2.4vw, 34px)/1.05 var(--serif); letter-spacing: -.04em; color: var(--pc); }
+.pc .ix-facts { margin-top: 12px; gap: 5px; }
+.pc .ix-facts li { font-size: 14px; line-height: 1.45; }
+.pc .ix-links { margin-top: 16px; }
+body.filtering .pc:not(.match) { opacity: .3; }
+.pc { transition: opacity .4s ease; position: relative; }
+#work { padding-top: 40px; }
+#work .label { margin-bottom: 28px; }
+
+/* ---------- A: file-tab card grid ---------- */
+.pg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 28px; }
+.pg .pc { display: flex; flex-direction: column; }
+.pc-tab { align-self: flex-start; display: inline-flex; gap: 8px; align-items: baseline; padding: 7px 16px 6px; border-radius: 10px 10px 0 0;
+  background: var(--paper-2); border: 1px solid var(--line); border-bottom: 0; margin-bottom: -1px; position: relative; z-index: 1;
+  font: 500 11px/1.2 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+.pc-tab b { color: var(--pc); font-weight: 600; }
+.pc-card { flex: 1; display: flex; flex-direction: column; background: var(--paper-2); border: 1px solid var(--line); border-radius: 0 12px 12px 12px; padding: 14px; position: relative;
+  transition: transform .3s var(--ease), box-shadow .3s ease; }
+@media (hover: hover) { .pg .pc:hover .pc-card { transform: translateY(-3px); box-shadow: 0 22px 40px -30px rgba(36, 35, 31, .5); } }
+.pg .pc-card > .card-shot { position: relative; z-index: 1; }
+.pg .pc-txt { padding: 16px 6px 4px; display: flex; flex-direction: column; flex: 1; }
+.pg .pc-t { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.pc-y { font: 500 12.5px/1 var(--sans); font-style: normal; letter-spacing: 0; color: var(--ink-2); }
+.pc-o { margin-top: 6px; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.pg .ix-links { margin-top: auto; padding-top: 16px; }
+@media (max-width: 860px) { .pg { grid-template-columns: 1fr; } }
+
+/* A: the two live projects lead; the two without screenshots sit smaller, image beside text */
+@media (min-width: 861px) {
+  .pg .pc:nth-child(n+3) .pc-card { flex-direction: row; gap: 18px; align-items: stretch; }
+  .pg .pc:nth-child(n+3) .card-shot { width: 40%; flex: none; aspect-ratio: auto; min-height: 170px; }
+  .pg .pc:nth-child(n+3) .pc-txt { padding: 4px 4px 2px 0; }
+  .pg .pc:nth-child(n+3) .pc-t { font-size: clamp(22px, 2vw, 28px); }
+  .pg .pc:nth-child(n+3) .pc-o { font-size: 14px; }
+  .pg .pc:nth-child(n+3) .shot-art.gap { gap: 6px; }
+  .pg .pc:nth-child(n+3) .gap-card { width: 330px; flex: none; zoom: .52; }
+  .pg .pc:nth-child(n+3) .gap-verdict { zoom: .75; }
+  .pg .pc:nth-child(n+3) .mini-note { font-size: 10.5px; right: 8px; bottom: 6px; }
+}
+
+/* the audit chart plays when its card scrolls in (it used to wait for its panel to open) */
+.pc.in .gap .dot.b { left: var(--b); }
+.pc.in .gap-line { transform: scaleX(1); }
+.pc.in .gap-verdict { opacity: 1; transform: none; transition-delay: 1.5s; }
+.pg .shot-art.gap ~ .mini-note { top: 6px; bottom: auto; }
+
+/* Front Runner: hover the screenshot and three statuettes rise up inside it (no animation otherwise) */
+.pg .card-shot .oscars { top: auto; bottom: 0; height: 100%; z-index: 3; overflow: hidden; border-radius: inherit; }
+.pg .card-shot .oscars .os { top: 100%; width: calc(40px * var(--s)); margin-left: calc(-20px * var(--s)); animation: none !important;
+  transform: translateY(8px); transition: transform .45s var(--ease) var(--d); }
+.pg .card-shot:hover .oscars .os { transform: translateY(calc(-100% + 4px)); transition: transform .6s cubic-bezier(.3, 1.4, .5, 1) var(--d); }
+.pg .card-shot .oscars .spk { top: calc(52% + var(--y) * .6); animation: none !important; }
+.pg .card-shot:hover .oscars .spk { animation: twinkle 1.6s ease-out calc(var(--d) * .5 + .25s) infinite !important; }
