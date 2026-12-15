@@ -1152,7 +1152,7 @@ body.filtering .pc:not(.match) { opacity: .3; }
 .b5 { background: #D8AEA7; opacity: .39 !important; }
 /* hero: a fuller gradient wash, the glows bigger and more present over a sloped olive ground */
 .hero .blobs { background: linear-gradient(150deg, color-mix(in srgb, var(--olive), #B9968C 17%) 0%, var(--olive) 45%, color-mix(in srgb, var(--olive), #B08560 16%) 100%); }
-.hero .blobs i { opacity: .5; filter: blur(110px); }
+.hero .blobs i { opacity: .5; }
 .hero .b3 { opacity: .42 !important; }
 .hero .b4 { opacity: .4 !important; }
 /* spare book: keep its bands, but fade the colour like the others */
