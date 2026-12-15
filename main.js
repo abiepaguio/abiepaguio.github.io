@@ -366,6 +366,7 @@
     linkables.forEach((el) => el.classList.remove("match"));
     snText.textContent = snDefault; snClear.hidden = true;
     if (spare) spare.classList.remove("tipped");
+    const st = document.querySelector(".shelf-stub"); if (st) { st.classList.remove("show"); st.tabIndex = -1; }
   }
   function pick(sp) {
     if (picked === sp) return clearPick();
@@ -393,11 +394,18 @@
   /* ---------- easter egg: the untitled book tips over and shows what's tucked behind it ---------- */
   const spare = shelf && shelf.querySelector(".spare");
   if (spare) {
+    // a ticket stub stands where the book was: admit one, to a coffee chat
+    const mail = "#contact"; // redeeming the ticket takes you to the contact section
+    const stub = Object.assign(document.createElement("a"), { className: "shelf-stub", href: mail, tabIndex: -1 });
+    stub.setAttribute("aria-label", "Ticket stub: admit one to a coffee chat. Go to contact");
+    stub.innerHTML = '<span class="ss-k">Admit one</span><span class="ss-t">Coffee<br>chat</span><span class="ss-n">No. 001</span>';
+    shelf.appendChild(stub);
     const tip = () => {
       if (spare.classList.contains("tipped")) return clearPick();
       clearPick();
-      spare.classList.add("tipped");
-      snText.innerHTML = "<b>Tucked behind it:</b> a note that says <i>hire the person who reads the whole shelf.</i>";
+      stub.style.left = spare.offsetLeft + spare.offsetWidth - 2 + "px"; // stands in the open space beside the fallen book
+      spare.classList.add("tipped"); stub.classList.add("show"); stub.tabIndex = 0;
+      snText.innerHTML = `<b>Tucked behind it:</b> a ticket stub. Admit one, to a coffee chat. <a href="${mail}">Redeem it →</a>`;
       snClear.hidden = false;
     };
     spare.addEventListener("click", tip);
