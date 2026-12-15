@@ -8,7 +8,7 @@
   document.querySelectorAll("[data-mask]").forEach((el) => splitWords(el, mask));
   document.querySelectorAll("[data-blur]").forEach((el) => { el.style.setProperty("--d", "60ms"); splitWords(el, blur); });
   setTimeout(() => document.querySelectorAll("[data-mask], [data-blur]").forEach((el) => el.classList.add("shown")), 60);
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.1 });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -10% 0px" });
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
   else document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
   // clusters illustration: points start scattered and settle into groups when the image is revealed

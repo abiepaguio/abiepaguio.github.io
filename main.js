@@ -29,7 +29,7 @@
       if (e.isIntersecting) e.target.classList.add("in");
       else if (e.boundingClientRect.top > innerHeight || e.boundingClientRect.bottom < 0) e.target.classList.remove("in"); // fully off-screen either way: rewind
     }),
-    { threshold: 0.1 }
+    { rootMargin: "0px 0px -10% 0px" }
   );
   if (reduce) document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
   else document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
@@ -90,7 +90,7 @@
       e.target.classList.add("shown");
       if (e.target.hasAttribute("data-scramble")) scramble(e.target);
     } else if (e.boundingClientRect.top > innerHeight || e.boundingClientRect.bottom < 0) e.target.classList.remove("shown");
-  }), { threshold: 0.1 });
+  }), { rootMargin: "0px 0px -10% 0px" });
   if (reduce) document.querySelectorAll("[data-mask], [data-blur]").forEach((el) => el.classList.add("shown"));
   else document.querySelectorAll("[data-mask], [data-blur], [data-scramble]").forEach((el) => { if (!hero.contains(el)) textIO.observe(el); });
 
@@ -446,18 +446,27 @@
   /* ---------- easter egg: click your name to see how to say it ---------- */
   const h1 = document.querySelector(".hero h1");
   if (h1) {
-    const say = Object.assign(document.createElement("div"), { className: "say", role: "status" });
-    say.innerHTML = '<span class="say-l">pronounced <i>PAG-yoh</i>,</span><span class="say-l">but friends call me <i>Abie</i></span>';
-    h1.parentElement.append(say); // last child, so the hero's nth-child entrance delays are unchanged
+    // two notes, each beside the name it explains: the nickname over "Abigail", the pronunciation after "Paguio"
+    const mk = (cls, html) => { const d = Object.assign(document.createElement("div"), { className: "say " + cls }); d.innerHTML = html; h1.parentElement.append(d); return d; };
+    const nick = mk("say-first", '<span class="say-l">friends call me <i>Abie</i></span>');
+    const pron = mk("say-last", '<span class="say-l">pronounced <i>PAG-yoh</i></span>');
+    pron.setAttribute("role", "status"); // last children, so the hero's nth-child entrance delays are unchanged
+    const say = { classList: { contains: (c) => pron.classList.contains(c), add: (c) => { [nick, pron].forEach((d) => d.classList.add(c)); h1.parentElement.classList.add("saying"); }, remove: (c) => { [nick, pron].forEach((d) => d.classList.remove(c)); h1.parentElement.classList.remove("saying"); } } };
+    const kicker = h1.parentElement.querySelector(".kicker");
     h1.tabIndex = 0;
     h1.setAttribute("aria-label", "Abigail Paguio. Click to hear how to say it");
     let sayT = null;
-    // sit just right of the name's last word, centred on it, so the tagline below stays readable
     const place = () => {
       const box = h1.parentElement.getBoundingClientRect();
-      const words = h1.querySelectorAll(".mw"), last = (words[words.length - 1] || h1).getBoundingClientRect();
-      say.style.left = last.right - box.left + 14 + "px";
-      say.style.top = last.top - box.top + last.height / 2 - say.offsetHeight / 2 + "px";
+      const words = h1.querySelectorAll(".mw");
+      const first = (words[0] || h1).getBoundingClientRect(), last = (words[words.length - 1] || h1).getBoundingClientRect();
+      // pronunciation: just right of the last name, centred on it
+      pron.style.left = last.right - box.left + 14 + "px";
+      pron.style.top = last.top - box.top + last.height / 2 - pron.offsetHeight / 2 + "px";
+      // nickname: above the first name, in the kicker's spot (the kicker fades out while the notes show)
+      const k = kicker ? kicker.getBoundingClientRect() : { top: first.top - 30, height: 14 };
+      nick.style.left = first.left - box.left + "px";
+      nick.style.top = Math.min(k.top - box.top + k.height / 2 - nick.offsetHeight / 2, first.top - box.top - nick.offsetHeight - 2) + "px";
     };
     const hide = () => { say.classList.remove("on"); clearTimeout(sayT); };
     const toggle = () => {

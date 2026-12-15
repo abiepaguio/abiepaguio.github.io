@@ -954,3 +954,10 @@ body.filtering .sl-item.match .sl-t { color: var(--pc); }
   #work .label { margin-bottom: 24px; }
   .rt-favs .fav-cap { position: absolute; left: 0; top: 100%; width: max-content; max-width: 150px; z-index: 3; }
 }
+
+/* name notes: one bubble per name ("Abie" over Abigail, the pronunciation after Paguio) */
+.say { flex-direction: row; }
+.js .hero .hero-text > .say-first.say { transform: translateY(6px); }
+.js .hero .hero-text > .say-first.say.on { transform: none; }
+.hero-text .kicker { transition: opacity .25s ease; }
+.js .hero .hero-text.saying > .kicker { opacity: 0 !important; }
