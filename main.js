@@ -264,54 +264,12 @@
       } else if (!e.isIntersecting) galaSeen = false;
     }, { threshold: [0, 0.6] }).observe(frShot);
   }
-  let slHover = null;
-  // scroll: the project whose row has reached the middle of the screen gets the panel (desktop only)
-  const slList = document.querySelector(".sl");
-  let spyLock = false;
-  const current = () => slItems.findIndex((b) => b.classList.contains("on"));
-  function spy() {
-    if (spyLock || phone.matches || !slList) return;
-    const r = slList.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > innerHeight) return;
-    const mid = innerHeight / 2;
-    let i = 0;
-    slItems.forEach((b, k) => { if (b.getBoundingClientRect().top <= mid) i = k; });
-    if (i !== current()) showProject(i, true);
-  }
-  let unlockT = 0;
-  const unlockSoon = (ms) => { clearTimeout(unlockT); unlockT = setTimeout(() => { spyLock = false; }, ms); };
-  addEventListener("scroll", () => {
-    if (spyLock) return unlockSoon(160); // a click is scrolling its row into place: wait until the scroll stops
-    spy(); // four position reads per scroll: cheap, and switches the panel immediately
-  }, { passive: true });
-  // room under the list so the sticky panel stays on screen while the last rows reach the middle
-  function sizeTail() {
-    if (!slList) return;
-    // tall panels pin a little higher on short screens so their bottom isn't cut off (never under the tab bar)
-    slPanes.forEach((p) => { p.style.top = phone.matches ? "" : Math.max(64, Math.min(84, innerHeight - p.offsetHeight - 16)) + "px"; });
-    const need = Math.max(...slPanes.map((p) => (parseFloat(p.style.top) || 84) + p.offsetHeight));
-    const last = slItems[slItems.length - 1];
-    const tail = phone.matches ? 0 : Math.max(0, need - innerHeight / 2 - last.offsetHeight / 2 + 24);
-    slList.style.setProperty("--sl-tail", tail + "px");
-  }
-  sizeTail(); addEventListener("resize", sizeTail); addEventListener("load", sizeTail);
-
+  // a project changes only when its row is clicked (no switching on scroll or hover)
   slItems.forEach((b, i) => {
     b.addEventListener("click", () => {
       showProject(i);
       if (slPanes[i] === frPane && frPane.classList.contains("on")) gala();
-      if (phone.matches) return;
-      // bring the clicked row to the middle so scroll and click always agree; hold the spy until the scroll ends
-      spyLock = true;
-      unlockSoon(300); // released early if no scroll was needed
-      const r = b.getBoundingClientRect();
-      const y = Math.max(0, Math.min(scrollY + r.top + r.height / 2 - innerHeight / 2, document.documentElement.scrollHeight - innerHeight));
-      if (reduce) scrollTo({ top: y, behavior: "instant" }); else glideTo(y);
     });
-    b.addEventListener("focus", () => { if (!phone.matches) showProject(i, true); });
-    // tiny hover intent so gliding across the list doesn't flick through every preview
-    b.addEventListener("pointerenter", () => { if (phone.matches || !fine) return; clearTimeout(slHover); slHover = setTimeout(() => showProject(i, true), 110); });
-    b.addEventListener("pointerleave", () => clearTimeout(slHover));
   });
 
   /* ---------- email: open the mail app as normal, and also copy the address with a small note ---------- */

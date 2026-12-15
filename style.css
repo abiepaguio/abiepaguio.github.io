@@ -918,11 +918,8 @@ body.filtering .sl-item.match .sl-t { color: var(--pc); }
 .topnav.glass { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(243, 234, 210, .09); }
 .grain { mix-blend-mode: normal; opacity: .05; }
 
-/* ---------- projects: each row takes the panel when it reaches mid-screen ----------
-   a spacer row under the list (height set in JS) gives the sticky panel room to stay put */
+/* ---------- projects: the panel changes only on click ---------- */
 @media (min-width: 861px) {
-  .sl::after { content: ""; grid-column: 1; grid-row: 5; height: var(--sl-tail, 0px); }
-  .sl-pane { grid-row: 1 / span 5; }
   .sl-pane { transition: opacity .25s ease, transform .28s var(--ease), visibility 0s linear .25s; }
   .sl-pane.on { transition: opacity .28s ease, transform .28s var(--ease), visibility 0s; }
 }
@@ -944,9 +941,16 @@ body.filtering .sl-item.match .sl-t { color: var(--pc); }
   .js .reveal.wipe img { transform: none !important; }
 }
 
-/* projects on laptop screens: rows get room to breathe (each project holds the panel a little longer),
-   and the favorites' hover captions float under the posters instead of reserving space */
+/* projects on laptop screens: compact. the panel sits beside the list (no sticky), and the
+   favorites' hover captions float under the posters instead of reserving space */
 @media (min-width: 861px) {
-  .sl-item { min-height: clamp(150px, 24vh, 230px); align-content: start; }
+  .sl { grid-template-rows: repeat(4, auto) 1fr; }          /* rows stay tight at the top; spare height goes below them */
+  .sl-pane { position: relative; top: 0 !important; grid-row: 1 / span 5; }
+  .sl-pane .card-shot { aspect-ratio: 16 / 8; }
+  .sl-body .rt-favs { margin-top: 12px; padding-top: 10px; }
+  .rt-favs-h { margin-bottom: 8px; }
+  .sl-body .rt-favs .fav { width: 54px; }
+  #work { padding-top: 40px; }
+  #work .label { margin-bottom: 24px; }
   .rt-favs .fav-cap { position: absolute; left: 0; top: 100%; width: max-content; max-width: 150px; z-index: 3; }
 }
