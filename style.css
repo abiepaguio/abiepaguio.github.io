@@ -993,24 +993,12 @@ body.filtering .pc:not(.match) { opacity: .3; }
 .pg .ix-links { margin-top: auto; padding-top: 16px; }
 @media (max-width: 860px) { .pg { grid-template-columns: 1fr; } }
 
-/* A: the two live projects lead; the two without screenshots sit smaller, image beside text */
-@media (min-width: 861px) {
-  .pg .pc:nth-child(n+3) .pc-card { flex-direction: row; gap: 18px; align-items: stretch; }
-  .pg .pc:nth-child(n+3) .card-shot { width: 40%; flex: none; aspect-ratio: auto; min-height: 170px; }
-  .pg .pc:nth-child(n+3) .pc-txt { padding: 4px 4px 2px 0; }
-  .pg .pc:nth-child(n+3) .pc-t { font-size: clamp(22px, 2vw, 28px); }
-  .pg .pc:nth-child(n+3) .pc-o { font-size: 14px; }
-  .pg .pc:nth-child(n+3) .shot-art.gap { gap: 6px; }
-  .pg .pc:nth-child(n+3) .gap-card { width: 330px; flex: none; zoom: .52; }
-  .pg .pc:nth-child(n+3) .gap-verdict { zoom: .75; }
-  .pg .pc:nth-child(n+3) .mini-note { font-size: 10.5px; right: 8px; bottom: 6px; }
-}
 
 /* the audit chart plays when its card scrolls in (it used to wait for its panel to open) */
 .pc.in .gap .dot.b { left: var(--b); }
 .pc.in .gap-line { transform: scaleX(1); }
 .pc.in .gap-verdict { opacity: 1; transform: none; transition-delay: 1.5s; }
-.pg .shot-art.gap ~ .mini-note { top: 6px; bottom: auto; }
+
 
 /* Front Runner: hover the screenshot and three statuettes rise up inside it (no animation otherwise) */
 .pg .card-shot .oscars { top: auto; bottom: 0; height: 100%; z-index: 3; overflow: hidden; border-radius: inherit; }
@@ -1045,3 +1033,50 @@ body.filtering .pc:not(.match) { opacity: .3; }
 .pc-tab b { color: var(--cream); }
 .pc-card { border-top: 3px solid var(--pc); }
 .pc .ix-facts li::before { background: var(--pc); }
+.pg .shot-art.gap ~ .mini-note { top: 6px; bottom: auto; font-size: 10.5px; }
+
+/* Reel Time favorites: the label sits on a solid pill so it reads over any screenshot */
+.favfan-l { left: 12px; top: 10px; padding: 6px 11px 5px; border-radius: 99px; background: var(--cream); color: var(--ink);
+  font: 600 12px/1.2 var(--sans); letter-spacing: .02em; box-shadow: 0 6px 16px -8px rgba(0, 0, 0, .45); }
+.pg .card-shot:hover .favfan { background: rgba(36, 35, 31, .45); }
+
+/* "oscar" envelope: fixed to the screen (opens anywhere), drawn with clean clip-path flaps */
+.envelope { position: fixed; z-index: 1000; left: 50%; top: 50%; width: 320px; height: 210px; margin: -105px 0 0 -160px; }
+.env-back { inset: 0; background: #B8924A; border-radius: 8px; }
+.env-front { inset: 0; height: auto; border-radius: 8px; overflow: hidden; background: #D2AE64;
+  clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%); }
+.env-front::after { content: ""; position: absolute; inset: 0; background: #DDBB74; clip-path: polygon(0 100%, 50% 46%, 100% 100%); }
+.env-flap { top: 0; height: 58%; background: #C39C52; clip-path: polygon(0 0, 100% 0, 50% 100%); border-radius: 8px 8px 0 0; }
+.env-card { left: 16px; right: 16px; bottom: 12px; height: 176px; }
+.envelope.open .env-card { transform: translateY(-120px); }
+
+/* bottom row: image beside text (the two live projects lead on top) */
+@media (min-width: 861px) {
+  .pg .pc:nth-child(n+3) .pc-card { flex-direction: row; gap: 18px; align-items: stretch; }
+  .pg .pc:nth-child(n+3) .card-shot { width: 40%; flex: none; aspect-ratio: auto; min-height: 170px; }
+  .pg .pc:nth-child(n+3) .pc-txt { padding: 4px 4px 2px 0; }
+  .pg .pc:nth-child(n+3) .pc-t { font-size: clamp(22px, 2vw, 28px); }
+  .pg .pc:nth-child(n+3) .pc-o { font-size: 14px; }
+  .pg .pc:nth-child(n+3) .shot-art.gap { gap: 8px; }
+  .pg .pc:nth-child(n+3) .gap-card { width: 330px; flex: none; zoom: .52; }
+  .pg .pc:nth-child(n+3) .gap-verdict { zoom: .52; }   /* same scale as the chart, so the pill stays small */
+  .pg .pc:nth-child(n+3) .mini-note { font-size: 10.5px; right: 8px; bottom: 6px; }
+}
+.gap-note { margin-left: 10px; }
+
+/* favorites label: centred, frosted glass */
+.favfan-l { left: 50%; top: 12px; transform: translate(-50%, -4px); white-space: nowrap;
+  background: rgba(250, 247, 240, .16); border: 1px solid rgba(250, 247, 240, .38); color: var(--cream);
+  -webkit-backdrop-filter: blur(8px) saturate(1.1); backdrop-filter: blur(8px) saturate(1.1);
+  font: 500 12px/1.2 var(--sans); letter-spacing: .03em; box-shadow: 0 8px 20px -10px rgba(0, 0, 0, .45); text-shadow: 0 1px 2px rgba(0, 0, 0, .25); }
+.pg .card-shot:hover .favfan-l { transform: translate(-50%, 0); }
+.favfan-l { box-shadow: none; text-shadow: none; }
+
+/* About photo: a slower, softer wipe than the quick text reveals */
+.js .photo.reveal.wipe { transition: clip-path 1s cubic-bezier(.65, 0, .35, 1); }
+.js .photo.reveal.wipe img { transition: transform 1.4s cubic-bezier(.22, 1, .36, 1), filter 1s ease; }
+
+/* About text: a touch slower than the rest so it settles in alongside the photo */
+.js #about .reveal:not(.wipe) { transition: opacity .45s ease, transform .5s var(--ease); transition-delay: calc(var(--rd, 0ms) * .45); }
+#about .mw > span { transition: transform .5s var(--ease); transition-delay: calc(min(var(--i) * 35ms, 240ms) + var(--d, 0ms)); }
+#about .bw { transition: opacity .42s ease, filter .42s ease, transform .45s var(--ease); transition-delay: calc(min(var(--i) * 18ms, 200ms) + var(--d, 0ms)); }

@@ -19,8 +19,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,350..400,50..100;1,9..144,350..400,50..100&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="style.css?v=131">
-<link rel="stylesheet" href="case.css?v=3">
+<link rel="stylesheet" href="style.css?v=146">
+<link rel="stylesheet" href="case.css?v=7">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -63,6 +63,7 @@
       <p>A Letterboxd export lists titles, years and ratings, but no database IDs. So every film is matched to TMDB by title and year, allowing a year either way, and anything that can't be matched is <b>shown to the user, never silently dropped</b>. Every TMDB response is cached so repeat uploads are fast.</p>
       <p>Ratings are half-stars from 0.5 to 5, and a film you watched but didn't rate isn't treated as a dislike.</p>
     </div>
+    <figure class="cs-fig reveal"><img src="img/rt-log.jpg" alt="Reel Time log page: 139 of 139 rated films matched to TMDB, 401 watched, a 4.1 star average, and four favorite film posters" loading="lazy" decoding="async"><figcaption>My own export: all 139 rated films matched, and the 401 I've watched kept out of the picks.</figcaption></figure>
   </section>
 
   <section class="chapter">
@@ -72,6 +73,7 @@
       <p>Each film becomes a feature vector: genres, keywords, director, top cast, decade and language. Your taste profile is the average of the films you rated, <b>weighted by how far each rating sits from your own average</b>, so a 2-star film pushes away instead of counting as mild approval.</p>
       <p>Candidates come from TMDB's recommendations for your top-rated films, minus anything you've seen. Each pick lists the one or two loved films it's closest to and the three traits that contributed most to its score, straight from the math.</p>
     </div>
+    <figure class="cs-fig reveal"><img src="img/rt-picks.jpg" alt="Three Reel Time picks as admit-one tickets: The 400 Blows, Chungking Express and Stand by Me, each with the films that led to it and the traits behind its score" loading="lazy" decoding="async"><figcaption>Real picks from my diary. Each ticket names the loved films that led to it and the traits behind its score.</figcaption></figure>
   </section>
 
   <section class="chapter">
@@ -79,7 +81,9 @@
     <h2 class="reveal">Measured, and shown honestly</h2>
     <div class="reveal">
       <p>The app holds out 20% of your ratings, refits on the rest, and predicts the hidden ones. It reports <b>average error against a baseline that always guesses your mean rating</b>, plus how many of its top 10 picks you actually rated 4 stars or more. When the model only barely beats the baseline, the page says so.</p>
+      <p>On my own diary, across 30 different holdouts: <b>90% of its top-10 picks were films I'd rated 4 stars or more</b>, against 73% for a random order. Its average miss was <b>0.41 stars against 0.52</b> for always guessing my average, and it won 28 of the 30 tests. It names my exact half-star rating slightly <i>less</i> often than the baseline (32% vs 34%), and the report card shows that too.</p>
     </div>
+    <figure class="cs-fig reveal"><img src="img/rt-accuracy.jpg" alt="Reel Time accuracy report card: 90% top-10 hit rate vs 73% by chance, 32% exactly right vs 34%, 0.41 star average miss vs 0.52, 0.54 RMSE vs 0.68, 28 of 30 tests won" loading="lazy" decoding="async"><figcaption>The report card, including the one score where guessing my average does slightly better.</figcaption></figure>
   </section>
 
   <section class="chapter">

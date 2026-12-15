@@ -49,3 +49,8 @@ body { background: var(--paper); }
 .tldr dd { margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: var(--cream); }
 .tldr dd b { font-weight: 600; }
 @media (max-width: 860px) { .tldr { grid-template-columns: 1fr; gap: 16px; } }
+
+/* screenshots inside a chapter: full width of the story column, with a short caption */
+.cs-fig { grid-column: 1 / -1; width: min(680px, 100%); margin: 22px auto 0; justify-self: center; }
+.cs-fig img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); box-shadow: 0 26px 50px -36px rgba(36, 35, 31, .5); }
+.cs-fig figcaption { margin-top: 10px; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }

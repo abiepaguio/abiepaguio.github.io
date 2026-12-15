@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,350..400,50..100;1,9..144,350..400,50..100&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="style.css?v=131">
+<link rel="stylesheet" href="style.css?v=146">
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
@@ -56,7 +56,7 @@
     </div>
     <div class="pv">
       <a class="frame" href="#work" aria-label="See projects">
-        <span class="frame-img"><img src="img/front-runner-tall.jpg" alt="Front Runner, an Oscar odds board" class="is-on tall" fetchpriority="high"><img src="img/reel-time.jpg" alt="Reel Time, a film recommender" loading="lazy" decoding="async"></span>
+        <span class="frame-img"><img src="img/front-runner-tall.jpg" alt="Front Runner, an Oscar odds board" class="is-on tall" fetchpriority="high"><img src="img/rt-preview.jpg?v=4" alt="Reel Time picks, each explained by the films that led to it" loading="lazy" decoding="async"></span>
         <span class="frame-cap"><span>Now showing</span><em class="pv-name">Front Runner</em></span>
       </a>
     </div>
@@ -144,11 +144,11 @@
 <article class="pc reveal" data-key="rt" style="--pc:var(--pc2, #6E7550)">
   <span class="pc-tab"><b>02</b> Product · Recommender</span>
   <div class="pc-card">
-    <span class="card-shot"><img alt="Reel Time upload screen styled as an admit-one ticket" loading="lazy" src="img/reel-time.jpg"/><span class="favfan"><span class="favfan-l">Tested on my own diary first. My four favorites:</span><img src="img/fav-little-women.jpg" alt="Little Women (2019) poster" loading="lazy" decoding="async" style="--k:0"><img src="img/fav-pride-prejudice.jpg" alt="Pride & Prejudice (2005) poster" loading="lazy" decoding="async" style="--k:1"><img src="img/fav-harry-sally.jpg" alt="When Harry Met Sally… (1989) poster" loading="lazy" decoding="async" style="--k:2"><img src="img/fav-past-lives.jpg" alt="Past Lives (2023) poster" loading="lazy" decoding="async" style="--k:3"></span></span>
+    <span class="card-shot"><img alt="Reel Time picks as admit-one tickets, each naming the films that led to it" loading="lazy" src="img/rt-preview.jpg?v=4"/><span class="favfan"><span class="favfan-l">Tested on my own diary first. My four favorites:</span><img src="img/fav-little-women.jpg" alt="Little Women (2019) poster" loading="lazy" decoding="async" style="--k:0"><img src="img/fav-pride-prejudice.jpg" alt="Pride & Prejudice (2005) poster" loading="lazy" decoding="async" style="--k:1"><img src="img/fav-harry-sally.jpg" alt="When Harry Met Sally… (1989) poster" loading="lazy" decoding="async" style="--k:2"><img src="img/fav-past-lives.jpg" alt="Past Lives (2023) poster" loading="lazy" decoding="async" style="--k:3"></span></span>
     <div class="pc-txt">
       <h3 class="pc-t">Reel Time<span class="pc-y">2026</span></h3>
       <p class="pc-o">Your Letterboxd diary, turned into film picks that explain themselves.</p>
-      <ul class="ix-facts"><li>Every pick traced to real model contributions, not generated text</li><li>Tested on held-out ratings against a mean-rating baseline (MAE, RMSE, precision@10)</li></ul>
+      <ul class="ix-facts"><li>Every pick traced to real model contributions, not generated text</li><li><b>90%</b> of its top-10 picks were films I rated 4★+, vs 73% by chance (30 held-out tests)</li></ul>
       <div class="ix-links">
 <a class="btn btn-ink" href="case-reel-time.html">Read the case study →</a>
 <a class="link" href="https://reel-time.onrender.com" rel="noopener" target="_blank">Live site ↗</a>
@@ -157,7 +157,7 @@
   </div>
 </article>
 <article class="pc reveal" data-key="au" style="--pc:var(--pc3, #66708A)">
-  <span class="pc-tab"><b>03</b> Responsible AI</span>
+  <span class="pc-tab"><b>03</b> Responsible DS</span>
   <div class="pc-card">
     <span class="card-shot"><span class="shot-art gap"><span class="gap-card"><span class="gap-head">Accuracy by gender<em>6 classifiers</em></span><span class="gap-rows"><span class="gap-row" style="--a:68%;--b:46%;--i:0"><i class="gap-line"></i><i class="dot b"></i><i class="dot a"></i></span><span class="gap-row" style="--a:62%;--b:38%;--i:1"><i class="gap-line"></i><i class="dot b"></i><i class="dot a"></i></span><span class="gap-row" style="--a:72%;--b:52%;--i:2"><i class="gap-line"></i><i class="dot b"></i><i class="dot a"></i></span><span class="gap-row" style="--a:58%;--b:32%;--i:3"><i class="gap-line"></i><i class="dot b"></i><i class="dot a"></i></span><span class="gap-row" style="--a:66%;--b:44%;--i:4"><i class="gap-line"></i><i class="dot b"></i><i class="dot a"></i></span><span class="gap-row" style="--a:60%;--b:36%;--i:5"><i class="gap-line"></i><i class="dot b"></i><i class="dot a"></i></span></span><span class="gap-foot"><span class="gap-key"><i class="a"></i>Group A<i class="b"></i>Group B</span><span class="gap-note">10–13 pt gap in every model</span></span></span><span class="gap-verdict">Recommendation: don't deploy</span></span><span class="mini-note">Illustration of the finding</span></span>
     <div class="pc-txt">
@@ -242,7 +242,7 @@
   <p class="foot"><span class="credit">Film posters from <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a></span> © 2026 Abigail Paguio <span class="tz" title="Where I'm from, and where I am">Manila <b data-tz="Asia/Manila">--:--</b> <i aria-hidden="true">·</i> New York <b data-tz="America/New_York">--:--</b></span></p>
 </footer>
 
-<script src="main.js?v=116"></script>
+<script src="main.js?v=117"></script>
 <script src="pointer.js?v=7"></script>
 </body>
 </html>

@@ -310,14 +310,14 @@
   }
 
   /* ---------- easter egg 1: type "oscar" anywhere ---------- */
-  // the hero borrows Front Runner's oxblood and pink for a moment, and an envelope opens
+  // the hero borrows Front Runner's oxblood and pink for a moment, and an envelope opens in the middle of the screen
   let typed = "";
   const env = document.createElement("div");
   env.className = "envelope";
   env.setAttribute("role", "dialog");
   env.setAttribute("aria-label", "A small surprise");
   env.innerHTML = '<div class="env-back"></div><div class="env-card"><span class="env-kick">The award goes to…</span><span class="env-you">you</span><span class="env-for">for finding this.</span></div><div class="env-front"></div><div class="env-flap"></div>';
-  hero.appendChild(env);
+  document.body.appendChild(env); // pinned to the screen, so it opens wherever you are on the page
   let oscarTimer;
   const closeOscar = () => { document.documentElement.classList.remove("oscar"); env.classList.remove("open"); };
   const openOscar = () => {
